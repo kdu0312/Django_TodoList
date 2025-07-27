@@ -1,8 +1,10 @@
 from django.http import Http404
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from todo.models import Todo
 
-
+from django.conf import settings
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth import login as django_login
 def todo_list(request):
     todo_list = Todo.objects.all().values_list("id", "title")
     result = [{"id": todo[0], "title": todo[1]} for i, todo in enumerate(todo_list)]
