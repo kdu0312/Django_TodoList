@@ -40,7 +40,8 @@ DJANGO_APPS = [
 ]
 
 own_APPS =[
-    "todo"
+    "todo",
+    "users",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + own_APPS
@@ -123,7 +124,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
-
+LOGIN_REDIRECT_URL = "/todo/"
+LOGOUT_REDIRECT_URL = "/accounts/login/"
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
