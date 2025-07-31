@@ -18,7 +18,8 @@ from django.contrib import admin
 from django.urls import path, include
 from todo.views import todo_list, todo_info, todo_create, todo_update, todo_delete
 from users import views as user_views
-
+from todo.cb_views import TodoListView, TodoCreateView, TodoDetailView, TodoUpdateView, TodoDeleteView, \
+    CommentDeleteView, CommentUpdateView, CommentCreateView
 urlpatterns = [
     path('todo/', todo_list, name='todo_list'),
     path('todo/create/', todo_create, name='todo_create'),
@@ -30,4 +31,12 @@ urlpatterns = [
     path('accounts/login/', user_views.login, name='login'),
     path('accounts/signup/', user_views.sign_up, name='signup'),
     path('cbv/', include('todo.urls')),
+    path('todo/', TodoListView.as_view(), name='cbv_todo_list', ),
+    path('todo/create/', TodoCreateView.as_view(), name='cbv_todo_create'),
+    path('todo/<int:pk>/', TodoDetailView.as_view(), name='cbv_todo_info'),
+    path('todo/<int:pk>/update/', TodoUpdateView.as_view(), name='cbv_todo_update'),
+    path('todo/<int:pk>/delete/', TodoDeleteView.as_view(), name='cbv_todo_delete'),
+    path('comment/<int:todo_id>/create/', CommentCreateView.as_view(), name='comment_create'),
+    path('comment/<int:pk>/delete/', CommentDeleteView.as_view(), name='comment_delete'),
+    path('comment/<int:pk>/update/', CommentUpdateView.as_view(), name='comment_update')
 ]
