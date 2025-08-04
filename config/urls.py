@@ -20,6 +20,11 @@ from todo.views import todo_list, todo_info, todo_create, todo_update, todo_dele
 from users import views as user_views
 from todo.cb_views import TodoListView, TodoCreateView, TodoDetailView, TodoUpdateView, TodoDeleteView, \
     CommentDeleteView, CommentUpdateView, CommentCreateView
+from django.conf import settings
+from django.conf.urls.static import static
+
+
+
 urlpatterns = [
     path('todo/', todo_list, name='todo_list'),
     path('todo/create/', todo_create, name='todo_create'),
@@ -38,5 +43,10 @@ urlpatterns = [
     path('todo/<int:pk>/delete/', TodoDeleteView.as_view(), name='cbv_todo_delete'),
     path('comment/<int:todo_id>/create/', CommentCreateView.as_view(), name='comment_create'),
     path('comment/<int:pk>/delete/', CommentDeleteView.as_view(), name='comment_delete'),
-    path('comment/<int:pk>/update/', CommentUpdateView.as_view(), name='comment_update')
+    path('comment/<int:pk>/update/', CommentUpdateView.as_view(), name='comment_update'),
+    path('users/', include('users.urls')),
+    path('summernote/', include('django_summernote.urls')),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

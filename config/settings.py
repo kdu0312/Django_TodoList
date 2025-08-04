@@ -11,6 +11,9 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+import json
+from django.core.exceptions import ImproperlyConfigured
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,12 +23,27 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-6!b8%*b@th=$@xn7xi^fgfs)b8wrdy^p@@)uyy%k$q!#qpz@fe'
+SECRET_FILE = BASE_DIR / '.secret_config' / 'secret.json'
 
-# SECURITY WARNING: don't run with debug turned on in production!
+with open(BASE_DIR / '.secret_config' / 'secret.json') as f:
+    config_secret_str = f.read()
+
+SECRET = json.loads(config_secret_str)
+# Django SECRET_KEY
+SECRET_KEY = SECRET.get('DJANGO_SECRET_KEY')
+
 DEBUG = True
 
 ALLOWED_HOSTS = []
+
+# 이메일 계정 정보 (사용 시)
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_HOST_USER = SECRET['EMAIL']['USER']
+EMAIL_HOST_PASSWORD = SECRET['EMAIL']['PASSWORD']
+EMAIL_USE_TLS = True
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 
 # Application definition
@@ -40,13 +58,21 @@ DJANGO_APPS = [
     'django_extensions',
 ]
 
-own_APPS =[
+OWN_APPS =[
     "todo",
     "users",
 ]
 
-INSTALLED_APPS = DJANGO_APPS + own_APPS
+THIRD_PARTY_APPS = [
+    'django_summernote',
+    'django_cleanup',
+    # 필요하다면 다른 서드파티 앱들
+]
 
+INSTALLED_APPS = DJANGO_APPS + OWN_APPS + THIRD_PARTY_APPS
+
+# auth
+AUTH_USER_MODEL = 'users.User'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
